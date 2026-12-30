@@ -1,0 +1,1197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="Sahil Wadhwa — accounts and taxation professional from New Delhi. GST, TDS, ROC and bookkeeping, and the person behind TaxBro's free tools for Indian businesses." />
+<link rel="icon" href="data:," />
+<title>Sahil Wadhwa — Accounts, Taxation &amp; TaxBro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Space+Grotesk:wght@300..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --ink:#0c100d;
+    --ink-2:#10150f;
+    --panel:#131a13;
+    --line:rgba(238,230,210,.13);
+    --line-soft:rgba(238,230,210,.07);
+    --cream:#eee6d2;
+    --cream-dim:rgba(238,230,210,.68);
+    --cream-faint:rgba(238,230,210,.44);
+    --emerald:#3fae7c;
+    --emerald-deep:#1d5c40;
+    --gold:#c8a55c;
+    --serif:"Fraunces",Georgia,serif;
+    --sans:"Space Grotesk",system-ui,-apple-system,sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,monospace;
+    --pad:clamp(20px,5vw,72px);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  html,body{overflow-x:hidden}
+  body{
+    background:var(--ink);
+    color:var(--cream);
+    font-family:var(--sans);
+    font-weight:340;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  ::selection{background:var(--emerald-deep);color:var(--cream)}
+  a{color:inherit}
+  button,[role="button"]{min-height:2rem}
+
+  /* ---------- atmosphere ---------- */
+  .grain{
+    position:fixed;inset:-50%;width:200%;height:200%;
+    pointer-events:none;z-index:60;opacity:.05;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+    animation:grain 9s steps(6) infinite;
+  }
+  @keyframes grain{
+    0%,100%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}
+    40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-2%)}80%{transform:translate(3%,3%)}
+  }
+  .glow{
+    position:fixed;top:0;left:0;width:560px;height:560px;border-radius:50%;
+    pointer-events:none;z-index:1;opacity:0;
+    background:radial-gradient(circle,rgba(63,174,124,.13) 0%,rgba(200,165,92,.05) 42%,transparent 68%);
+    transform:translate(-50%,-50%);
+    transition:opacity .6s ease;
+  }
+  @media (pointer:fine){ .glow.on{opacity:1} }
+
+  /* ---------- nav ---------- */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    padding:16px var(--pad);
+    background:linear-gradient(to bottom,rgba(12,16,13,.88),rgba(12,16,13,0));
+    backdrop-filter:blur(2px);
+  }
+  .mono{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+  .brand .mark{
+    width:38px;height:38px;border:1px solid var(--line);border-radius:50%;
+    display:grid;place-items:center;font-family:var(--serif);font-style:italic;
+    font-size:15px;color:var(--gold);flex:none;
+  }
+  .brand .who{line-height:1.25}
+  .brand .who b{display:block;font-weight:560;font-size:15px;letter-spacing:.01em}
+  .brand .who span{color:var(--cream-faint);font-size:10px}
+  .nav-links{display:flex;align-items:center;gap:clamp(14px,3vw,34px)}
+  .nav-links a{
+    text-decoration:none;color:var(--cream-dim);position:relative;
+    padding:8px 2px;min-height:36px;display:inline-flex;align-items:center;
+    transition:color .3s;
+  }
+  .nav-links a::after{
+    content:"";position:absolute;left:0;bottom:4px;height:1px;width:100%;
+    background:var(--gold);transform:scaleX(0);transform-origin:right;
+    transition:transform .45s cubic-bezier(.65,0,.35,1);
+  }
+  .nav-links a:hover{color:var(--cream)}
+  .nav-links a:hover::after{transform:scaleX(1);transform-origin:left}
+  .nav-cta{
+    border:1px solid var(--line);border-radius:999px;padding:9px 18px !important;
+    color:var(--cream) !important;transition:border-color .3s,background .3s !important;
+  }
+  .nav-cta::after{display:none}
+  .nav-cta:hover{border-color:var(--emerald);background:rgba(63,174,124,.1)}
+  @media (max-width:680px){ .nav-links a:not(.nav-cta){display:none} }
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;min-height:100svh;
+    display:flex;flex-direction:column;justify-content:flex-end;
+    padding:120px var(--pad) 0;overflow:hidden;isolation:isolate;
+  }
+  .blob{position:absolute;border-radius:50%;filter:blur(90px);z-index:-1;will-change:transform}
+  .blob-a{width:56vw;height:56vw;max-width:760px;max-height:760px;top:-18%;right:-14%;
+    background:radial-gradient(circle,rgba(29,92,64,.55),transparent 65%)}
+  .blob-b{width:42vw;height:42vw;max-width:560px;max-height:560px;bottom:6%;left:-16%;
+    background:radial-gradient(circle,rgba(200,165,92,.20),transparent 65%)}
+  .hero-grid-lines{
+    position:absolute;inset:0;z-index:-1;opacity:.5;
+    background:
+      linear-gradient(to right,var(--line-soft) 1px,transparent 1px);
+    background-size:calc(100%/4) 100%;
+    mask-image:linear-gradient(to bottom,transparent,black 30%,black 75%,transparent);
+    -webkit-mask-image:linear-gradient(to bottom,transparent,black 30%,black 75%,transparent);
+  }
+  .hero-top{
+    display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+    color:var(--cream-faint);margin-bottom:clamp(18px,4vh,44px);
+  }
+  .hero-top .dot{color:var(--emerald)}
+  h1.name{
+    font-family:var(--sans);font-weight:640;
+    font-size:clamp(64px,15.5vw,228px);
+    line-height:.88;letter-spacing:-.015em;text-transform:uppercase;
+  }
+  h1.name .mask{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
+  h1.name .line{display:block;will-change:transform}
+  h1.name .outline{
+    color:transparent;
+    -webkit-text-stroke:1.5px rgba(238,230,210,.75);
+  }
+  h1.name .outline .amp{
+    font-family:var(--serif);font-style:italic;font-weight:340;text-transform:none;
+    -webkit-text-stroke:0;color:var(--gold);font-size:.62em;vertical-align:.18em;
+  }
+  .hero-row{
+    display:flex;align-items:flex-end;justify-content:space-between;gap:32px;
+    margin-top:clamp(26px,5vh,52px);flex-wrap:wrap;
+  }
+  .tagline{
+    font-family:var(--serif);font-size:clamp(24px,3.4vw,40px);
+    font-weight:340;line-height:1.22;max-width:17em;letter-spacing:.002em;
+  }
+  .tagline em{font-style:italic;color:var(--gold)}
+  .hero-sub{color:var(--cream-dim);max-width:34em;margin-top:18px;font-size:16.5px}
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;text-decoration:none;
+    border-radius:999px;padding:15px 28px;font-size:15px;font-weight:520;
+    min-height:50px;will-change:transform;position:relative;overflow:hidden;
+    transition:background .35s,color .35s,border-color .35s;
+  }
+  .btn .arr{transition:transform .35s cubic-bezier(.65,0,.35,1)}
+  .btn:hover .arr{transform:translate(3px,-3px)}
+  .btn-solid{background:var(--cream);color:var(--ink)}
+  .btn-solid:hover{background:var(--gold)}
+  .btn-ghost{border:1px solid var(--line);color:var(--cream)}
+  .btn-ghost:hover{border-color:var(--emerald);background:rgba(63,174,124,.09)}
+  .badge-wrap{position:relative;width:132px;height:132px;flex:none;margin-bottom:6px}
+  .badge{width:100%;height:100%;animation:spin 22s linear infinite}
+  .badge text{font-family:var(--mono);font-size:10.5px;letter-spacing:.32em;fill:var(--cream-dim);text-transform:uppercase}
+  .badge-core{
+    position:absolute;inset:0;display:grid;place-items:center;
+    font-family:var(--serif);font-style:italic;font-size:26px;color:var(--gold);
+  }
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @media (max-width:820px){ .badge-wrap{display:none} }
+  .hero-foot{
+    display:flex;justify-content:space-between;align-items:center;gap:16px;
+    margin-top:clamp(40px,7vh,72px);padding:20px 0 26px;
+    border-top:1px solid var(--line-soft);color:var(--cream-faint);
+  }
+  .scroll-cue{display:inline-flex;align-items:center;gap:12px;text-decoration:none;min-height:36px}
+  .scroll-cue .track{width:1px;height:34px;background:var(--line);position:relative;overflow:hidden}
+  .scroll-cue .track::after{
+    content:"";position:absolute;left:0;top:-40%;width:100%;height:40%;
+    background:var(--gold);animation:cue 2.2s cubic-bezier(.65,0,.35,1) infinite;
+  }
+  @keyframes cue{0%{top:-40%}60%,100%{top:110%}}
+
+  /* ---------- marquee ---------- */
+  .marquee{
+    border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);
+    overflow:hidden;padding:18px 0;background:var(--ink-2);
+  }
+  .marquee-track{display:flex;width:max-content;animation:marquee 34s linear infinite}
+  .marquee:hover .marquee-track{animation-play-state:paused}
+  .marquee-seq{
+    display:flex;align-items:center;gap:34px;padding-right:34px;white-space:nowrap;
+    font-family:var(--serif);font-size:clamp(19px,2.4vw,27px);font-weight:360;
+  }
+  .marquee-seq .star{color:var(--emerald);font-size:.7em}
+  .marquee-seq .it{font-style:italic;color:var(--gold)}
+  @keyframes marquee{to{transform:translateX(-50%)}}
+
+  /* ---------- sections ---------- */
+  section{padding:clamp(84px,13vh,150px) var(--pad);position:relative}
+  .sec-head{display:flex;align-items:baseline;gap:20px;margin-bottom:clamp(40px,6vh,68px)}
+  .sec-head .no{color:var(--gold)}
+  .sec-head .rule{flex:1;height:1px;background:var(--line-soft);align-self:center}
+  .sec-head .lbl{color:var(--cream-faint)}
+  h2{
+    font-family:var(--serif);font-weight:360;
+    font-size:clamp(38px,5.6vw,72px);line-height:1.05;letter-spacing:.002em;
+  }
+  h2 em{font-style:italic;color:var(--gold)}
+
+  /* about */
+  .statement{
+    font-family:var(--serif);font-weight:340;
+    font-size:clamp(28px,4.3vw,54px);line-height:1.28;max-width:21em;
+  }
+  .statement .w{opacity:1}
+  .statement .hl{font-style:italic;color:var(--gold)}
+  .about-cols{
+    display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,80px);
+    margin-top:clamp(48px,7vh,80px);
+  }
+  .about-cols p{color:var(--cream-dim);font-size:17px;max-width:36em}
+  .about-cols p + p{margin-top:18px}
+  .about-cols p b{color:var(--cream);font-weight:540}
+  @media (max-width:820px){ .about-cols{grid-template-columns:1fr} }
+  .counters{
+    display:grid;grid-template-columns:repeat(4,1fr);
+    margin-top:clamp(56px,8vh,92px);
+    border-top:1px solid var(--line);
+  }
+  .counter{padding:30px 22px 6px 0;border-right:1px solid var(--line-soft)}
+  .counter:last-child{border-right:0}
+  .counter .num{
+    font-family:var(--serif);font-size:clamp(38px,4.6vw,62px);font-weight:380;
+    line-height:1;font-variant-numeric:tabular-nums;
+  }
+  .counter .num .suf{color:var(--emerald);font-style:italic}
+  .counter .cap{color:var(--cream-faint);margin-top:12px;max-width:15em}
+  @media (max-width:820px){
+    .counters{grid-template-columns:1fr 1fr}
+    .counter{padding-bottom:26px}
+    .counter:nth-child(2){border-right:0}
+  }
+
+  /* timeline */
+  .timeline{position:relative;margin-top:clamp(44px,6vh,72px);padding-left:clamp(26px,4vw,54px)}
+  .tl-rail{position:absolute;left:5px;top:8px;bottom:8px;width:1px;background:var(--line-soft)}
+  .tl-progress{
+    position:absolute;left:5px;top:8px;bottom:8px;width:1px;
+    background:linear-gradient(to bottom,var(--emerald),var(--gold));
+    transform-origin:top;transform:scaleY(0);
+  }
+  .tl-item{position:relative;padding:clamp(30px,4.5vh,48px) 0;border-bottom:1px solid var(--line-soft)}
+  .tl-item:first-of-type{padding-top:6px}
+  .tl-item:last-of-type{border-bottom:0}
+  .tl-dot{
+    position:absolute;left:calc(-1 * clamp(26px,4vw,54px) + 1px);top:calc(clamp(30px,4.5vh,48px) + 12px);
+    width:9px;height:9px;border-radius:50%;background:var(--ink);
+    border:1.5px solid var(--gold);
+  }
+  .tl-item:first-of-type .tl-dot{top:18px}
+  .tl-when{color:var(--emerald);margin-bottom:14px}
+  .tl-role{font-family:var(--serif);font-size:clamp(27px,3.6vw,42px);font-weight:380;line-height:1.12}
+  .tl-role em{font-style:italic;color:var(--gold)}
+  .tl-org{color:var(--cream-dim);margin-top:8px;font-size:16px}
+  .tl-body{color:var(--cream-dim);max-width:44em;margin-top:16px;font-size:16.5px}
+  .tl-tags{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}
+  .tag{
+    font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+    border:1px solid var(--line);border-radius:999px;padding:7px 14px;color:var(--cream-dim);
+    transition:border-color .3s,color .3s,background .3s;
+  }
+  .tag:hover{border-color:var(--emerald);color:var(--cream);background:rgba(63,174,124,.08)}
+
+  /* taxbro */
+  .taxbro{background:var(--ink-2);border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);overflow:hidden}
+  .taxbro .blob-c{
+    width:48vw;height:48vw;max-width:640px;max-height:640px;top:-20%;left:38%;
+    background:radial-gradient(circle,rgba(29,92,64,.4),transparent 65%);
+  }
+  .taxbro-intro{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(28px,5vw,80px);align-items:end}
+  .taxbro-intro p{color:var(--cream-dim);font-size:17px;max-width:32em}
+  .taxbro-intro p b{color:var(--cream);font-weight:540}
+  @media (max-width:820px){ .taxbro-intro{grid-template-columns:1fr} }
+  .tools{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:16px;
+    margin-top:clamp(48px,7vh,76px);perspective:1200px;
+  }
+  @media (max-width:1020px){ .tools{grid-template-columns:1fr 1fr} }
+  @media (max-width:620px){ .tools{grid-template-columns:1fr} }
+  .tool{
+    position:relative;display:flex;flex-direction:column;gap:0;
+    background:linear-gradient(160deg,rgba(238,230,210,.045),rgba(238,230,210,.012));
+    border:1px solid var(--line-soft);border-radius:20px;
+    padding:30px 28px 26px;text-decoration:none;overflow:hidden;
+    transform-style:preserve-3d;will-change:transform;
+    transition:border-color .4s;
+    min-height:230px;
+  }
+  .tool::before{
+    content:"";position:absolute;inset:0;opacity:0;transition:opacity .45s;
+    background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(63,174,124,.16),transparent 60%);
+    pointer-events:none;
+  }
+  .tool:hover{border-color:rgba(63,174,124,.45)}
+  .tool:hover::before{opacity:1}
+  .tool .t-top{display:flex;justify-content:space-between;align-items:flex-start}
+  .tool .t-no{color:var(--cream-faint)}
+  .tool .t-arr{
+    width:40px;height:40px;border:1px solid var(--line);border-radius:50%;
+    display:grid;place-items:center;font-size:16px;color:var(--cream-dim);
+    transition:background .35s,color .35s,border-color .35s,transform .35s cubic-bezier(.65,0,.35,1);
+  }
+  .tool:hover .t-arr{background:var(--emerald);border-color:var(--emerald);color:var(--ink);transform:rotate(45deg)}
+  .tool h3{
+    font-family:var(--serif);font-weight:400;font-size:27px;line-height:1.15;
+    margin-top:auto;padding-top:44px;
+  }
+  .tool h3 em{font-style:italic;color:var(--gold)}
+  .tool p{color:var(--cream-dim);font-size:15px;margin-top:10px}
+  .tool .t-link{color:var(--emerald);margin-top:20px}
+  .reels-strip{
+    display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;
+    margin-top:36px;padding-top:30px;border-top:1px solid var(--line-soft);
+    color:var(--cream-dim);font-size:15.5px;
+  }
+  .reels-strip .mono{color:var(--gold)}
+  .reels-strip a{color:var(--cream);text-decoration:none;border-bottom:1px solid var(--line);padding:6px 0;min-height:36px;display:inline-flex;align-items:center;transition:border-color .3s,color .3s}
+  .reels-strip a:hover{border-color:var(--gold);color:var(--gold)}
+
+  /* skills + now */
+  .skills-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(40px,6vw,96px)}
+  @media (max-width:900px){ .skills-grid{grid-template-columns:1fr} }
+  .chips{display:flex;flex-wrap:wrap;gap:11px;margin-top:34px}
+  .chip{
+    font-size:15.5px;border:1px solid var(--line);border-radius:999px;
+    padding:11px 20px;color:var(--cream-dim);cursor:default;
+    transition:transform .35s cubic-bezier(.34,1.56,.64,1),border-color .3s,color .3s,background .3s;
+  }
+  .chip:hover{transform:translateY(-3px) rotate(-1deg);border-color:var(--gold);color:var(--cream);background:rgba(200,165,92,.08)}
+  .chip.key{border-color:rgba(63,174,124,.5);color:var(--cream)}
+  .langs{margin-top:40px;color:var(--cream-dim);font-size:16px}
+  .langs b{color:var(--cream);font-weight:540}
+  .now-card{
+    border:1px solid var(--line-soft);border-radius:20px;padding:32px 30px;
+    background:linear-gradient(165deg,rgba(200,165,92,.06),rgba(238,230,210,.015));
+  }
+  .now-card + .now-card{margin-top:16px}
+  .now-card .mono{color:var(--gold)}
+  .now-card h3{font-family:var(--serif);font-weight:400;font-size:28px;margin-top:14px;line-height:1.15}
+  .now-card h3 em{font-style:italic;color:var(--gold)}
+  .now-card p{color:var(--cream-dim);font-size:15.5px;margin-top:10px}
+  .pulse-dot{
+    display:inline-block;width:8px;height:8px;border-radius:50%;
+    background:var(--emerald);margin-right:9px;vertical-align:1px;
+    animation:pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(63,174,124,.45)}50%{box-shadow:0 0 0 7px rgba(63,174,124,0)}}
+
+  /* principles */
+  .principles{text-align:center;padding-top:clamp(40px,6vh,70px);padding-bottom:clamp(40px,6vh,70px)}
+  .principles .big{
+    font-family:var(--serif);font-weight:340;font-style:italic;
+    font-size:clamp(34px,6vw,76px);line-height:1.12;
+  }
+  .principles .big .sep{color:var(--emerald);font-style:normal}
+  .principles p{color:var(--cream-faint);margin-top:20px}
+
+  /* contact */
+  .contact{
+    background:var(--ink-2);border-top:1px solid var(--line-soft);
+    overflow:hidden;padding-bottom:0;
+  }
+  .contact .blob-d{
+    width:52vw;height:52vw;max-width:700px;max-height:700px;bottom:-34%;right:-12%;
+    background:radial-gradient(circle,rgba(29,92,64,.5),transparent 65%);
+  }
+  .lets{
+    font-weight:640;text-transform:uppercase;line-height:.9;letter-spacing:-.015em;
+    font-size:clamp(58px,13vw,190px);
+  }
+  .lets .mask{display:block;overflow:hidden;padding-bottom:.07em;margin-bottom:-.07em}
+  .lets .line{display:block;will-change:transform}
+  .lets .outline{color:transparent;-webkit-text-stroke:1.5px rgba(238,230,210,.75)}
+  .lets .outline em{
+    font-family:var(--serif);font-style:italic;font-weight:340;text-transform:none;
+    -webkit-text-stroke:0;color:var(--gold);
+  }
+  .contact-lede{color:var(--cream-dim);font-size:17.5px;max-width:38em;margin-top:34px}
+  .contact-lede b{color:var(--cream);font-weight:540}
+  .contact-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:16px;
+    margin-top:clamp(44px,6vh,68px);
+  }
+  @media (max-width:900px){ .contact-grid{grid-template-columns:1fr} }
+  .contact-card{
+    display:block;text-decoration:none;border:1px solid var(--line-soft);
+    border-radius:18px;padding:28px;background:rgba(238,230,210,.02);
+    transition:border-color .35s,background .35s,transform .35s cubic-bezier(.65,0,.35,1);
+  }
+  .contact-card:hover{border-color:rgba(200,165,92,.55);background:rgba(200,165,92,.05);transform:translateY(-4px)}
+  .contact-card .mono{color:var(--cream-faint)}
+  .contact-card .val{
+    font-family:var(--serif);font-size:clamp(20px,2.2vw,25px);font-weight:420;
+    margin-top:14px;word-break:break-all;line-height:1.25;
+  }
+  .contact-card .hint{color:var(--cream-dim);font-size:14.5px;margin-top:8px}
+  .social-row{
+    display:flex;flex-wrap:wrap;gap:12px 30px;margin-top:38px;
+  }
+  .social-row a{
+    color:var(--cream-dim);text-decoration:none;min-height:40px;
+    display:inline-flex;align-items:center;gap:8px;font-size:15.5px;
+    border-bottom:1px solid transparent;transition:color .3s,border-color .3s;
+  }
+  .social-row a:hover{color:var(--gold);border-color:var(--gold)}
+  footer{
+    display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;
+    margin-top:clamp(64px,9vh,104px);padding:26px 0 34px;
+    border-top:1px solid var(--line-soft);color:var(--cream-faint);
+  }
+  footer a{color:var(--cream-dim);text-decoration:none;padding:6px 0;min-height:36px;display:inline-flex;align-items:center}
+  footer a:hover{color:var(--gold)}
+
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .grain,.badge,.marquee-track,.scroll-cue .track::after,.pulse-dot{animation:none !important}
+    .statement .w{opacity:1}
+    .tl-progress{transform:scaleY(1)}
+    *,*::before,*::after{transition-duration:.01ms !important}
+  }
+
+  /* ================= V3 SPACE / FURIOUS LAYER ================= */
+  #stars{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.85}
+  body>*{position:relative;z-index:2}
+  .grain{z-index:60}.glow{z-index:1}
+  .nebula{position:fixed;border-radius:50%;filter:blur(110px);pointer-events:none;z-index:0;mix-blend-mode:screen}
+  .nebula-a{width:60vw;height:60vw;top:-25%;left:-15%;background:radial-gradient(circle,rgba(63,174,124,.20),transparent 65%);animation:neb 26s ease-in-out infinite alternate}
+  .nebula-b{width:50vw;height:50vw;bottom:-30%;right:-12%;background:radial-gradient(circle,rgba(200,165,92,.14),transparent 65%);animation:neb 32s ease-in-out infinite alternate-reverse}
+  @keyframes neb{from{transform:translate(0,0) scale(1)}to{transform:translate(6vw,4vh) scale(1.18)}}
+  .blob{animation:blobdrift 18s ease-in-out infinite alternate}
+  @keyframes blobdrift{from{margin-top:0}to{margin-top:-46px}}
+
+  /* preloader (JS-only; CSS failsafe auto-hides) */
+  .preloader{display:none}
+  html.js .preloader{display:flex;position:fixed;inset:0;z-index:200;background:var(--ink);
+    flex-direction:column;align-items:center;justify-content:center;gap:14px;
+    animation:prehide .7s ease 2.2s forwards}
+  .preloader .pre-num{font-family:var(--serif);font-style:italic;font-size:clamp(56px,10vw,110px);color:var(--cream);line-height:1}
+  .preloader .pre-bar{width:min(320px,70vw);height:1px;background:var(--line);overflow:hidden}
+  .preloader .pre-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--emerald),var(--gold))}
+  @keyframes prehide{to{opacity:0;visibility:hidden;transform:translateY(-4%)}}
+  .preloader.done{opacity:0;visibility:hidden;transform:translateY(-4%);transition:all .65s cubic-bezier(.65,0,.35,1)}
+
+  /* custom cursor */
+  .cursor-dot,.cursor-ring{display:none}
+  @media (pointer:fine){
+    .cursor-dot{display:block;position:fixed;top:0;left:0;width:6px;height:6px;border-radius:50%;
+      background:var(--gold);z-index:210;pointer-events:none;transform:translate(-50%,-50%)}
+    .cursor-ring{display:block;position:fixed;top:0;left:0;width:38px;height:38px;border-radius:50%;
+      border:1px solid rgba(200,165,92,.55);z-index:209;pointer-events:none;transform:translate(-50%,-50%);
+      transition:width .25s,height .25s,border-color .25s,background .25s}
+    .cursor-ring.hot{width:64px;height:64px;border-color:rgba(63,174,124,.8);background:rgba(63,174,124,.07)}
+  }
+
+  /* HUD frame + scanline in hero */
+  .hud{position:absolute;inset:14px;pointer-events:none;z-index:3}
+  .hud i{position:absolute;width:26px;height:26px;border:1px solid rgba(200,165,92,.5)}
+  .hud i:nth-child(1){top:0;left:0;border-right:0;border-bottom:0}
+  .hud i:nth-child(2){top:0;right:0;border-left:0;border-bottom:0}
+  .hud i:nth-child(3){bottom:0;left:0;border-right:0;border-top:0}
+  .hud i:nth-child(4){bottom:0;right:0;border-left:0;border-top:0}
+  .hud .hud-tag{position:absolute;top:2px;left:38px;color:var(--cream-faint)}
+  .hud .hud-coord{position:absolute;bottom:2px;right:38px;color:var(--cream-faint)}
+  @media (max-width:680px){.hud .hud-tag,.hud .hud-coord{display:none}}
+  .scanline{position:absolute;left:0;right:0;height:120px;top:-140px;z-index:2;pointer-events:none;
+    background:linear-gradient(to bottom,transparent,rgba(63,174,124,.07) 55%,rgba(63,174,124,.22) 98%,rgba(200,165,92,.5));
+    animation:scan 7s cubic-bezier(.65,0,.35,1) infinite}
+  @keyframes scan{0%{transform:translateY(0)}55%{transform:translateY(115vh)}100%{transform:translateY(115vh)}}
+
+  /* orbit rings around badge */
+  .badge-wrap::before,.badge-wrap::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+  .badge-wrap::before{inset:-20px;border:1px dashed rgba(63,174,124,.45);animation:spin 16s linear infinite}
+  .badge-wrap::after{inset:-38px;border:1px solid rgba(200,165,92,.22);animation:spin 30s linear infinite reverse}
+  .orbit-dot{position:absolute;top:-24px;left:50%;width:9px;height:9px;margin-left:-4px;border-radius:50%;
+    background:var(--gold);box-shadow:0 0 14px 3px rgba(200,165,92,.65);transform-origin:4px 90px;animation:spin 16s linear infinite}
+  .orbit-dot.two{top:auto;bottom:-42px;background:var(--emerald);box-shadow:0 0 14px 3px rgba(63,174,124,.65);
+    transform-origin:4px -62px;animation:spin 30s linear infinite reverse}
+
+  /* glitch / RGB split on huge name */
+  .name .line{position:relative}
+  .name .line::before,.name .line::after{content:attr(data-text);position:absolute;inset:0;opacity:0;pointer-events:none;white-space:nowrap}
+  .name .line::before{color:var(--emerald)}
+  .name .line::after{color:var(--gold)}
+  @media (pointer:fine){
+    .name:hover .line::before{opacity:.75;animation:glitch-a .32s steps(2) infinite}
+    .name:hover .line::after{opacity:.75;animation:glitch-b .28s steps(2) infinite}
+  }
+  @keyframes glitch-a{0%{transform:translate(-4px,2px);clip-path:inset(8% 0 55% 0)}50%{transform:translate(4px,-2px);clip-path:inset(52% 0 12% 0)}100%{transform:translate(-3px,1px);clip-path:inset(28% 0 38% 0)}}
+  @keyframes glitch-b{0%{transform:translate(4px,-2px);clip-path:inset(58% 0 6% 0)}50%{transform:translate(-4px,2px);clip-path:inset(10% 0 62% 0)}100%{transform:translate(3px,-1px);clip-path:inset(40% 0 30% 0)}}
+
+  /* furious marquee + velocity skew targets */
+  .marquee-track{animation-duration:17s}
+  .marquee{transform-origin:center}
+  .name,.statement,h2{transform-origin:left center;will-change:transform}
+
+  /* tool card glare */
+  .tool{position:relative;overflow:hidden}
+  .tool::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s;
+    background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(238,230,210,.13),transparent 55%)}
+  .tool:hover::after{opacity:1}
+  .tool:hover{border-color:rgba(63,174,124,.55)}
+  .btn{transition:transform .3s,background .3s,border-color .3s}
+  .btn:hover{scale:1.045}
+  .counter .num{text-shadow:0 0 26px rgba(63,174,124,.28);font-variant-numeric:tabular-nums}
+  .chip{transition:transform .25s,border-color .25s,background .25s}
+  .chip:hover{transform:translateY(-3px) rotate(-1.2deg);border-color:var(--gold)}
+  .sec-head .lbl{color:var(--gold)}
+
+  /* hero fit: keep CTAs above the fold on shorter desktop screens */
+  h1.name{font-size:min(clamp(64px,15.5vw,228px),17.5vh)}
+  .hero{padding-top:96px}
+  @media (prefers-reduced-motion:reduce){
+    .nebula,.blob,.scanline,.badge-wrap::before,.badge-wrap::after,.orbit-dot,
+    .name .line::before,.name .line::after{animation:none !important}
+    .scanline,.cursor-dot,.cursor-ring{display:none !important}
+    html.js .preloader{display:none !important}
+    .marquee-track{animation:none !important}
+  }
+
+</style>
+</head>
+<body>
+<div class="preloader" id="preloader" aria-hidden="true">
+  <div class="pre-num" id="preNum">0</div>
+  <div class="pre-bar"><i id="preBarFill"></i></div>
+  <div class="mono" style="color:var(--cream-faint)">Sahil Wadhwa · Loading the ledger</div>
+</div>
+<script>document.documentElement.classList.add('js');</script>
+<canvas id="stars" aria-hidden="true"></canvas>
+<div class="nebula nebula-a" aria-hidden="true"></div>
+<div class="nebula nebula-b" aria-hidden="true"></div>
+<div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+<div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+
+<div class="grain" aria-hidden="true"></div>
+<div class="glow" id="glow" aria-hidden="true"></div>
+
+<nav>
+  <a class="brand" href="#top" aria-label="Sahil Wadhwa — back to top">
+    <span class="mark">S</span>
+    <span class="who"><b>Sahil Wadhwa</b><span class="mono">New Delhi · India</span></span>
+  </a>
+  <div class="nav-links mono">
+    <a href="#about">About</a>
+    <a href="#work">Work</a>
+    <a href="#taxbro">TaxBro</a>
+    <a href="#skills">Skills</a>
+    <a class="nav-cta" href="#contact">Get in touch</a>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="top">
+  <div class="blob blob-a" data-parallax="-14" aria-hidden="true"></div>
+  <div class="blob blob-b" data-parallax="10" aria-hidden="true"></div>
+  <div class="hero-grid-lines" aria-hidden="true"></div>
+  <div class="scanline" aria-hidden="true"></div>
+  <div class="hud mono" aria-hidden="true"><i></i><i></i><i></i><i></i><span class="hud-tag">SYS.01 // ACCOUNTS · TAX · TOOLS</span><span class="hud-coord">28.61°N · 77.20°E · NEW DELHI</span></div>
+
+  <div class="hero-top mono" data-hero-fade>
+    <span><span class="dot">●</span>&nbsp; Accounts &amp; Taxation</span>
+    <span>New Delhi, India</span>
+    <span>Since May 2022</span>
+  </div>
+
+  <h1 class="name" aria-label="Sahil Wadhwa">
+    <span class="mask"><span class="line" data-hero-line>Sahil</span></span>
+    <span class="mask"><span class="line outline" data-hero-line>Wadhwa<span class="amp">.</span></span></span>
+  </h1>
+
+  <div class="hero-row">
+    <div>
+      <p class="tagline" data-hero-fade>I keep the books straight — <em>and build tools</em> so others can too.</p>
+      <p class="hero-sub" data-hero-fade>Accounts and taxation professional working across GST, TDS, ROC and bookkeeping — and the person behind TaxBro, a set of free tools used by small businesses across India.</p>
+      <div class="hero-ctas" data-hero-fade>
+        <a class="btn btn-solid magnetic" href="mailto:sahil@sahilwadhwa.in">Work with me <span class="arr">↗</span></a>
+        <a class="btn btn-ghost magnetic" href="https://www.taxbro.in/" target="_blank" rel="noopener">Explore TaxBro <span class="arr">↗</span></a>
+      </div>
+    </div>
+    <div class="badge-wrap" data-hero-fade aria-hidden="true">
+      <svg class="badge" viewBox="0 0 132 132">
+        <defs><path id="badge-circle" d="M66,66 m-50,0 a50,50 0 1,1 100,0 a50,50 0 1,1 -100,0"/></defs>
+        <text><textPath href="#badge-circle">Kirat Karo · Vand Chhako · Kirat Karo · Vand Chhako ·</textPath></text>
+      </svg>
+      <span class="orbit-dot"></span><span class="orbit-dot two"></span><div class="badge-core">ਸ</div>
+    </div>
+  </div>
+
+  <div class="hero-foot mono" data-hero-fade>
+    <a class="scroll-cue" href="#about"><span class="track"></span> Scroll</a>
+    <span>Open to the right role — and the right clients</span>
+  </div>
+</header>
+
+<!-- ================= MARQUEE ================= -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <div class="marquee-seq">
+      <span>GST Returns</span><span class="star">✦</span>
+      <span class="it">TDS</span><span class="star">✦</span>
+      <span>ROC &amp; MCA</span><span class="star">✦</span>
+      <span class="it">E-Invoicing</span><span class="star">✦</span>
+      <span>Reconciliation</span><span class="star">✦</span>
+      <span class="it">Bookkeeping</span><span class="star">✦</span>
+      <span>E-Way Bills</span><span class="star">✦</span>
+      <span class="it">Compliance</span><span class="star">✦</span>
+    </div>
+    <div class="marquee-seq">
+      <span>GST Returns</span><span class="star">✦</span>
+      <span class="it">TDS</span><span class="star">✦</span>
+      <span>ROC &amp; MCA</span><span class="star">✦</span>
+      <span class="it">E-Invoicing</span><span class="star">✦</span>
+      <span>Reconciliation</span><span class="star">✦</span>
+      <span class="it">Bookkeeping</span><span class="star">✦</span>
+      <span>E-Way Bills</span><span class="star">✦</span>
+      <span class="it">Compliance</span><span class="star">✦</span>
+    </div>
+  </div>
+</div>
+
+<!-- ================= ABOUT ================= -->
+<section id="about">
+  <div class="sec-head" data-reveal>
+    <span class="no mono">01</span><span class="rule"></span><span class="lbl mono">About</span>
+  </div>
+
+  <p class="statement" id="statement">Most people meet tax only when something goes wrong — a notice, a mismatch, a deadline already missed. My work is the opposite: <span class="hl">quiet, correct, on time</span> — so the business can get on with being a business.</p>
+
+  <div class="about-cols">
+    <div data-reveal>
+      <p>I'm Sahil, an accounts and taxation professional from <b>New Delhi</b>, in the job since <b>May 2022</b>. My days run on the unglamorous machinery that keeps Indian businesses legal: GST returns and reconciliations, TDS workings and payments, e-invoicing, e-way bills, ROC and MCA filings, and the bookkeeping underneath it all.</p>
+      <p>At Smita Patni Associates I look after bookkeeping and billing for a <b>multi-outlet restaurant business</b> alongside individual clients — many outlets, many moving parts, one set of books that has to agree at month-end. That kind of work teaches you accuracy the honest way: by reconciling until it matches.</p>
+    </div>
+    <div data-reveal>
+      <p>Outside the office, I build. Frustrated by how hard simple things were — finding the right HSN code, checking an MCA detail, looking up a branch IFSC — I started making the tools I wished existed. That became <b>TaxBro</b>: free, practical utilities for shopkeepers, accountants and small businesses, built by one person, with no team and no funding.</p>
+      <p>I'm also studying toward the <b>ACCA</b> qualification, because the work deserves depth, not just experience. If you're hiring for accounts and tax, or you run a business that needs its compliance handled properly — that's exactly the conversation I want to have.</p>
+    </div>
+  </div>
+
+  <div class="counters">
+    <div class="counter" data-reveal>
+      <div class="num"><span data-count="2022" data-count-from="2016">2022</span></div>
+      <p class="cap mono">In accounts &amp; taxation since May</p>
+    </div>
+    <div class="counter" data-reveal>
+      <div class="num"><span data-count="183214" data-count-format="in">1,83,214</span></div>
+      <p class="cap mono">Bank branches searchable on the IFSC Finder</p>
+    </div>
+    <div class="counter" data-reveal>
+      <div class="num"><span data-count="6">6</span></div>
+      <p class="cap mono">Free tools live on TaxBro</p>
+    </div>
+    <div class="counter" data-reveal>
+      <div class="num"><span data-count="3">3</span></div>
+      <p class="cap mono">Languages — English, Hindi, Punjabi</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WORK ================= -->
+<section id="work" style="padding-top:0">
+  <div class="sec-head" data-reveal>
+    <span class="no mono">02</span><span class="rule"></span><span class="lbl mono">Work</span>
+  </div>
+  <h2 data-reveal>Where the <em>hours</em> went.</h2>
+
+  <div class="timeline" id="timeline">
+    <div class="tl-rail" aria-hidden="true"></div>
+    <div class="tl-progress" id="tl-progress" aria-hidden="true"></div>
+
+    <article class="tl-item" data-reveal>
+      <span class="tl-dot" aria-hidden="true"></span>
+      <p class="tl-when mono">Mar 2024 — Present</p>
+      <h3 class="tl-role">Accounts and Tax <em>Associate</em></h3>
+      <p class="tl-org">Smita Patni Associates · New Delhi</p>
+      <p class="tl-body">Bookkeeping and billing for a multi-outlet restaurant business and individual clients. I file GSTR-1 and GSTR-3B, run GST reconciliations until the credits agree, prepare TDS workings and payments, handle e-invoicing on ClearTax and e-way bills, support ROC / MCA work, and assist with internal audits.</p>
+      <div class="tl-tags">
+        <span class="tag">GSTR-1 / 3B</span><span class="tag">GST Reconciliation</span>
+        <span class="tag">TDS</span><span class="tag">E-Invoicing</span>
+        <span class="tag">E-Way Bills</span><span class="tag">ROC / MCA</span>
+        <span class="tag">Internal Audit</span>
+      </div>
+    </article>
+
+    <article class="tl-item" data-reveal>
+      <span class="tl-dot" aria-hidden="true"></span>
+      <p class="tl-when mono">Alongside the day job</p>
+      <h3 class="tl-role">Proprietor, <em>Swerox</em> — runs TaxBro</h3>
+      <p class="tl-org">taxbro.in · built and maintained solo</p>
+      <p class="tl-body">TaxBro started as my answer to a daily irritation: simple lookups that took far too long. It is now a working set of free tools — HSN/SAC finder, SBI TT rates, an IFSC finder covering 1,83,214 branches, a GST invoice maker, a compliance calendar and an ITC checklist — plus a blog and daily short videos explaining tax in plain language. No team, no funding; just shipping, one tool at a time.</p>
+      <div class="tl-tags">
+        <span class="tag">Product Building</span><span class="tag">Tax Tools</span>
+        <span class="tag">Content</span><span class="tag">Small Business</span>
+      </div>
+    </article>
+
+    <article class="tl-item" data-reveal>
+      <span class="tl-dot" aria-hidden="true"></span>
+      <p class="tl-when mono">May 2022 — Mar 2024</p>
+      <h3 class="tl-role">Accounts and Compliance <em>Executive</em></h3>
+      <p class="tl-org">Sahil Associates · Vikas Puri, New Delhi</p>
+      <p class="tl-body">Where it started. Two years of ground-level accounts and compliance work — the years that taught me how small businesses actually keep their books, where the mistakes hide, and why a deadline missed by a day costs more than the work itself.</p>
+      <div class="tl-tags">
+        <span class="tag">Bookkeeping</span><span class="tag">Compliance</span>
+        <span class="tag">Client Accounts</span>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ================= TAXBRO ================= -->
+<section class="taxbro" id="taxbro">
+  <div class="blob blob-c" data-parallax="-10" aria-hidden="true"></div>
+  <div class="sec-head" data-reveal>
+    <span class="no mono">03</span><span class="rule"></span><span class="lbl mono">TaxBro</span>
+  </div>
+
+  <div class="taxbro-intro">
+    <h2 data-reveal>Tools I wished <em>existed.</em><br />So I built them.</h2>
+    <p data-reveal><b>TaxBro</b> is my corner of the internet for Indian small businesses: free utilities that answer one question each, fast, without sign-ups or noise. Every tool below is live — try them.</p>
+  </div>
+
+  <div class="tools" id="tools">
+    <a class="tool" href="https://www.taxbro.in/hsn-sac-finder.html" target="_blank" rel="noopener" data-reveal>
+      <div class="t-top"><span class="t-no mono">/ 01</span><span class="t-arr">↗</span></div>
+      <h3>HSN / SAC <em>Finder</em></h3>
+      <p>Find the right HSN or SAC code and its GST rate in seconds — the lookup that started TaxBro.</p>
+      <span class="t-link mono">taxbro.in</span>
+    </a>
+    <a class="tool" href="https://www.taxbro.in/sbi-tt-rates.html" target="_blank" rel="noopener" data-reveal>
+      <div class="t-top"><span class="t-no mono">/ 02</span><span class="t-arr">↗</span></div>
+      <h3>SBI TT <em>Rates</em></h3>
+      <p>Daily SBI telegraphic transfer rates for major currencies, taken from the bank's official rate cards.</p>
+      <span class="t-link mono">taxbro.in</span>
+    </a>
+    <a class="tool" href="https://www.taxbro.in/ifsc-finder.html" target="_blank" rel="noopener" data-reveal>
+      <div class="t-top"><span class="t-no mono">/ 03</span><span class="t-arr">↗</span></div>
+      <h3>IFSC <em>Finder</em></h3>
+      <p>Search 1,83,214 bank branches across India by bank, state, area or PIN — or decode any IFSC.</p>
+      <span class="t-link mono">taxbro.in</span>
+    </a>
+    <a class="tool" href="https://www.taxbro.in/invoice-maker.html" target="_blank" rel="noopener" data-reveal>
+      <div class="t-top"><span class="t-no mono">/ 04</span><span class="t-arr">↗</span></div>
+      <h3>GST Invoice <em>Maker</em></h3>
+      <p>Make clean, GST-ready invoices right in the browser — CGST/SGST or IGST worked out for you.</p>
+      <span class="t-link mono">taxbro.in</span>
+    </a>
+    <a class="tool" href="https://www.taxbro.in/compliance-calendar.html" target="_blank" rel="noopener" data-reveal>
+      <div class="t-top"><span class="t-no mono">/ 05</span><span class="t-arr">↗</span></div>
+      <h3>Compliance <em>Calendar</em></h3>
+      <p>Every GST, TDS and ROC due date that matters, laid out date by date so nothing slips.</p>
+      <span class="t-link mono">taxbro.in</span>
+    </a>
+    <a class="tool" href="https://www.taxbro.in/itc-checklist.html" target="_blank" rel="noopener" data-reveal>
+      <div class="t-top"><span class="t-no mono">/ 06</span><span class="t-arr">↗</span></div>
+      <h3>ITC <em>Checklist</em></h3>
+      <p>A practical checklist for claiming input tax credit without inviting a mismatch notice.</p>
+      <span class="t-link mono">taxbro.in</span>
+    </a>
+  </div>
+
+  <div class="reels-strip" data-reveal>
+    <span class="mono">Daily, in plain language</span>
+    <span>Short tax explainers as <b>@taxbroglobal</b> on Instagram, YouTube and Facebook — one useful idea a day, no jargon.</span>
+    <a href="https://www.taxbro.in/" target="_blank" rel="noopener">Visit taxbro.in ↗</a>
+  </div>
+</section>
+
+<!-- ================= SKILLS / NOW ================= -->
+<section id="skills">
+  <div class="sec-head" data-reveal>
+    <span class="no mono">04</span><span class="rule"></span><span class="lbl mono">Skills &amp; Now</span>
+  </div>
+
+  <div class="skills-grid">
+    <div>
+      <h2 data-reveal>The <em>toolkit.</em></h2>
+      <div class="chips" id="chips">
+        <span class="chip key">Tally Prime</span>
+        <span class="chip key">Tally ERP 9</span>
+        <span class="chip key">ClearTax</span>
+        <span class="chip">Compu Office</span>
+        <span class="chip key">Advanced Excel</span>
+        <span class="chip">GST Returns</span>
+        <span class="chip">GST Reconciliation</span>
+        <span class="chip">TDS Workings</span>
+        <span class="chip">E-Invoicing</span>
+        <span class="chip">E-Way Bills</span>
+        <span class="chip">ROC / MCA Filings</span>
+        <span class="chip">Bookkeeping &amp; Billing</span>
+        <span class="chip">Internal Audit Support</span>
+      </div>
+      <p class="langs" data-reveal>Working languages: <b>English</b>, <b>Hindi</b> and <b>Punjabi</b> — whichever the client is most comfortable in.</p>
+    </div>
+
+    <div>
+      <div class="now-card" data-reveal>
+        <span class="mono"><span class="pulse-dot"></span>Now · Learning</span>
+        <h3>ACCA, <em>in progress</em></h3>
+        <p>Enrolled in July 2026 and studying alongside full-time work — going deeper on accounting, audit and tax, properly.</p>
+      </div>
+      <div class="now-card" data-reveal>
+        <span class="mono">Education</span>
+        <h3>B.Com, <em>IGNOU</em></h3>
+        <p>Graduated in 2025 while working — commerce studied the same way I work it: alongside the job.</p>
+      </div>
+      <div class="now-card" data-reveal>
+        <span class="mono">Open to</span>
+        <h3>The right role, <em>the right clients</em></h3>
+        <p>An accounts-and-tax role that matches my experience, or businesses that want their GST, TDS and books handled with care.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRINCIPLES ================= -->
+<section class="principles" style="padding-top:0">
+  <p class="big" data-reveal>Kirat Karo <span class="sep">·</span> Vand Chhako</p>
+  <p class="mono" data-reveal>Earn honestly. Share what you have.</p>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="contact" id="contact">
+  <div class="blob blob-d" data-parallax="12" aria-hidden="true"></div>
+  <div class="sec-head" data-reveal>
+    <span class="no mono">05</span><span class="rule"></span><span class="lbl mono">Contact</span>
+  </div>
+
+  <div class="lets" aria-label="Let's talk">
+    <span class="mask"><span class="line" data-lets-line>Let's</span></span>
+    <span class="mask"><span class="line outline" data-lets-line>Talk<em>.</em></span></span>
+  </div>
+
+  <p class="contact-lede" data-reveal>Hiring for accounts and taxation, or running a business whose compliance needs a steady hand? <b>Write to me</b> — I read everything myself and reply personally.</p>
+
+  <div class="contact-grid">
+    <a class="contact-card" href="mailto:sahil@sahilwadhwa.in" data-reveal>
+      <span class="mono">For roles &amp; opportunities</span>
+      <div class="val">sahil@sahilwadhwa.in</div>
+      <p class="hint">Job applications and professional enquiries.</p>
+    </a>
+    <a class="contact-card" href="mailto:contact@sahilwadhwa.in" data-reveal>
+      <span class="mono">General</span>
+      <div class="val">contact@sahilwadhwa.in</div>
+      <p class="hint">Clients, collaborations and everything else.</p>
+    </a>
+    <a class="contact-card" href="https://wa.me/918800249069" target="_blank" rel="noopener" data-reveal>
+      <span class="mono">WhatsApp</span>
+      <div class="val">+91 88002 49069</div>
+      <p class="hint">Fastest for a quick question about your books.</p>
+    </a>
+  </div>
+
+  <div class="social-row" data-reveal>
+    <a href="https://www.instagram.com/i_sahilwadhwa" target="_blank" rel="noopener">Instagram · @i_sahilwadhwa ↗</a>
+    <a href="https://www.taxbro.in/" target="_blank" rel="noopener">TaxBro · taxbro.in ↗</a>
+    <span style="color:var(--cream-faint);display:inline-flex;align-items:center;min-height:40px">TaxBro reels · @taxbroglobal</span>
+  </div>
+
+  <footer>
+    <span class="mono">© <span id="year">2026</span> Sahil Wadhwa · New Delhi</span>
+    <span class="mono">Kirat Karo · Vand Chhako</span>
+    <a class="mono" href="#top">Back to top ↑</a>
+  </footer>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+  "use strict";
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var finePointer = window.matchMedia("(pointer: fine)").matches;
+  var hasGsap = typeof window.gsap !== "undefined";
+
+  /* Split the statement into words for the scroll-scrubbed reveal.
+     Runs even without GSAP so styling stays consistent; reduced-motion
+     CSS forces full opacity. */
+  var statement = document.getElementById("statement");
+  if (statement) {
+    var walk = function(node){
+      Array.prototype.slice.call(node.childNodes).forEach(function(child){
+        if (child.nodeType === 3) {
+          var frag = document.createDocumentFragment();
+          child.textContent.split(/(\s+)/).forEach(function(part){
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(" ")); }
+            else {
+              var s = document.createElement("span");
+              s.className = "w"; s.textContent = part;
+              frag.appendChild(s);
+            }
+          });
+          node.replaceChild(frag, child);
+        } else if (child.nodeType === 1) { walk(child); }
+      });
+    };
+    walk(statement);
+  }
+
+  if (!hasGsap || reduced) {
+    /* Content is fully visible by default; just settle the timeline rail. */
+    var p = document.getElementById("tl-progress");
+    if (p) p.style.transform = "scaleY(1)";
+    return;
+  }
+
+  gsap.registerPlugin(ScrollTrigger);
+  var EASE = "power4.out";
+
+  /* ---- hero intro ---- */
+  var intro = gsap.timeline({ defaults:{ ease:EASE } });
+  intro
+    .from("[data-hero-line]", { yPercent:112, duration:1.25, stagger:0.14 }, 0.1)
+    .from("[data-hero-fade]", { y:34, opacity:0, duration:1, stagger:0.09 }, 0.55)
+    .from("nav", { y:-24, opacity:0, duration:0.9 }, 0.7);
+
+  /* hero name drifts up slightly as you leave */
+  gsap.to(".name", {
+    yPercent:-12, opacity:0.25, ease:"none",
+    scrollTrigger:{ trigger:".hero", start:"top top", end:"bottom top", scrub:true }
+  });
+
+  /* ---- parallax blobs ---- */
+  gsap.utils.toArray("[data-parallax]").forEach(function(el){
+    gsap.to(el, {
+      yPercent: parseFloat(el.getAttribute("data-parallax")) || 0,
+      ease:"none",
+      scrollTrigger:{ trigger: el.parentElement, start:"top bottom", end:"bottom top", scrub:1.2 }
+    });
+  });
+
+  /* ---- generic reveals ---- */
+  gsap.utils.toArray("[data-reveal]").forEach(function(el){
+    gsap.from(el, {
+      y:44, opacity:0, duration:1.05, ease:EASE,
+      scrollTrigger:{ trigger:el, start:"top 88%", once:true }
+    });
+  });
+
+  /* ---- statement word scrub ---- */
+  gsap.set("#statement .w", { opacity:0.16 });
+  gsap.to("#statement .w", {
+    opacity:1, stagger:0.06, ease:"none",
+    scrollTrigger:{ trigger:"#statement", start:"top 82%", end:"bottom 45%", scrub:0.6 }
+  });
+
+  /* ---- counters ---- */
+  gsap.utils.toArray("[data-count]").forEach(function(el){
+    var target = parseFloat(el.getAttribute("data-count"));
+    var from = parseFloat(el.getAttribute("data-count-from") || "0");
+    var indian = el.getAttribute("data-count-format") === "in";
+    var obj = { v: from };
+    var render = function(){
+      var n = Math.round(obj.v);
+      el.textContent = indian ? n.toLocaleString("en-IN") : String(n);
+    };
+    render();
+    gsap.to(obj, {
+      v: target, duration: 2, ease: "power3.out", onUpdate: render,
+      scrollTrigger:{ trigger: el, start:"top 90%", once:true }
+    });
+  });
+
+  /* ---- timeline progress ---- */
+  gsap.to("#tl-progress", {
+    scaleY:1, ease:"none",
+    scrollTrigger:{ trigger:"#timeline", start:"top 72%", end:"bottom 55%", scrub:0.5 }
+  });
+
+  /* ---- skills chips stagger ---- */
+  gsap.from("#chips .chip", {
+    y:26, opacity:0, scale:0.92, duration:0.7, ease:"back.out(1.7)", stagger:0.055,
+    scrollTrigger:{ trigger:"#chips", start:"top 88%", once:true }
+  });
+
+  /* ---- contact headline ---- */
+  gsap.from("[data-lets-line]", {
+    yPercent:112, duration:1.2, ease:EASE, stagger:0.14,
+    scrollTrigger:{ trigger:".lets", start:"top 86%", once:true }
+  });
+
+  /* ---- pointer-fine extras: glow, magnetic, tilt ---- */
+  if (finePointer) {
+    var glow = document.getElementById("glow");
+    var gx = innerWidth/2, gy = innerHeight/2, tx = gx, ty = gy;
+    addEventListener("pointermove", function(e){
+      tx = e.clientX; ty = e.clientY;
+      glow.classList.add("on");
+    }, { passive:true });
+    gsap.ticker.add(function(){
+      gx += (tx-gx)*0.08; gy += (ty-gy)*0.08;
+      glow.style.transform = "translate(" + (gx-280) + "px," + (gy-280) + "px)";
+    });
+
+    document.querySelectorAll(".magnetic").forEach(function(el){
+      el.addEventListener("pointermove", function(e){
+        var r = el.getBoundingClientRect();
+        gsap.to(el, {
+          x:(e.clientX-r.left-r.width/2)*0.28,
+          y:(e.clientY-r.top-r.height/2)*0.34,
+          duration:0.5, ease:"power3.out"
+        });
+      });
+      el.addEventListener("pointerleave", function(){
+        gsap.to(el, { x:0, y:0, duration:0.7, ease:"elastic.out(1,0.45)" });
+      });
+    });
+
+    document.querySelectorAll(".tool").forEach(function(card){
+      card.addEventListener("pointermove", function(e){
+        var r = card.getBoundingClientRect();
+        var px = (e.clientX-r.left)/r.width, py = (e.clientY-r.top)/r.height;
+        card.style.setProperty("--mx", (px*100)+"%");
+        card.style.setProperty("--my", (py*100)+"%");
+        gsap.to(card, {
+          rotateY:(px-0.5)*9, rotateX:(0.5-py)*9, y:-4,
+          transformPerspective:900, duration:0.5, ease:"power2.out"
+        });
+      });
+      card.addEventListener("pointerleave", function(){
+        gsap.to(card, { rotateX:0, rotateY:0, y:0, duration:0.8, ease:"elastic.out(1,0.5)" });
+      });
+    });
+  }
+})();
+</script>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var fine = window.matchMedia("(pointer: fine)").matches;
+
+  /* ---------- preloader counter ---------- */
+  var pre = document.getElementById("preloader");
+  if (pre) {
+    if (reduced) { pre.remove(); }
+    else {
+      var num = document.getElementById("preNum"), fill = document.getElementById("preBarFill");
+      var t0 = performance.now(), DUR = 950;
+      (function tick(now){
+        var k = Math.min(1, ((now || t0) - t0) / DUR);
+        var e = 1 - Math.pow(1 - k, 3);
+        num.textContent = Math.round(e * 100);
+        fill.style.width = (e * 100) + "%";
+        if (k < 1) requestAnimationFrame(tick);
+        else { pre.classList.add("done"); setTimeout(function(){ pre.remove(); }, 750); }
+      })(t0);
+    }
+  }
+
+  /* ---------- starfield with scroll warp ---------- */
+  var canvas = document.getElementById("stars");
+  if (canvas && !reduced) {
+    var ctx = canvas.getContext("2d"), W, H, stars = [], warp = 0, lastY = window.scrollY;
+    function resize(){
+      var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      W = window.innerWidth; H = window.innerHeight;
+      canvas.width = W * dpr; canvas.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var n = Math.min(190, Math.floor(W * H / 11000));
+      stars = [];
+      for (var i = 0; i < n; i++) stars.push({
+        x: Math.random() * W, y: Math.random() * H,
+        z: 0.25 + Math.random() * 0.75, r: Math.random() * 1.4 + 0.3,
+        tw: Math.random() * Math.PI * 2,
+        gold: Math.random() < 0.22
+      });
+    }
+    resize();
+    var rT; window.addEventListener("resize", function(){ clearTimeout(rT); rT = setTimeout(resize, 160); });
+    window.addEventListener("scroll", function(){
+      var y = window.scrollY;
+      warp = Math.min(26, warp + Math.abs(y - lastY) * 0.14);
+      lastY = y;
+    }, { passive: true });
+    (function draw(t){
+      requestAnimationFrame(draw);
+      if (document.hidden) return;
+      ctx.clearRect(0, 0, W, H);
+      warp *= 0.92;
+      for (var i = 0; i < stars.length; i++) {
+        var st = stars[i];
+        st.y += (0.12 + warp * 0.55) * st.z;
+        st.x += Math.sin((t / 1600) + st.tw) * 0.05 * st.z;
+        if (st.y > H + 30) { st.y = -30; st.x = Math.random() * W; }
+        var a = 0.28 + 0.55 * Math.abs(Math.sin(t / 900 + st.tw));
+        ctx.strokeStyle = st.gold ? "rgba(200,165,92," + a + ")" : "rgba(190,230,205," + a + ")";
+        ctx.lineWidth = st.r;
+        ctx.beginPath();
+        ctx.moveTo(st.x, st.y);
+        ctx.lineTo(st.x, st.y - (2 + warp * 1.5) * st.z);
+        ctx.stroke();
+      }
+    })(0);
+  }
+
+  /* ---------- custom cursor ---------- */
+  if (fine && !reduced) {
+    var dot = document.getElementById("cursorDot"), ring = document.getElementById("cursorRing");
+    var mx = -100, my = -100, rx = -100, ry = -100;
+    window.addEventListener("pointermove", function(e){ mx = e.clientX; my = e.clientY; }, { passive: true });
+    (function cur(){
+      requestAnimationFrame(cur);
+      rx += (mx - rx) * 0.16; ry += (my - ry) * 0.16;
+      dot.style.transform = "translate(" + (mx - 3) + "px," + (my - 3) + "px)";
+      var half = ring.classList.contains("hot") ? 32 : 19;
+      ring.style.transform = "translate(" + (rx - half) + "px," + (ry - half) + "px)";
+    })();
+    document.querySelectorAll("a,button,.tool,.chip").forEach(function(el){
+      el.addEventListener("pointerenter", function(){ ring.classList.add("hot"); });
+      el.addEventListener("pointerleave", function(){ ring.classList.remove("hot"); });
+    });
+  }
+
+  /* ---------- glitch data-text ---------- */
+  document.querySelectorAll(".name .line").forEach(function(el){
+    el.setAttribute("data-text", el.textContent.trim());
+  });
+
+  /* ---------- scramble decode on section labels ---------- */
+  var GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&/\\<>*+";
+  function scramble(el){
+    var original = el.textContent, frame = 0, total = 22;
+    var iv = setInterval(function(){
+      frame++;
+      var keep = Math.floor(original.length * frame / total), out = "";
+      for (var i = 0; i < original.length; i++) {
+        out += i < keep || original[i] === " " ? original[i]
+             : GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
+      }
+      el.textContent = out;
+      if (frame >= total) { el.textContent = original; clearInterval(iv); }
+    }, 34);
+  }
+  if (!reduced && "IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) { scramble(en.target); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.6 });
+    document.querySelectorAll(".sec-head .lbl, .sec-head .no").forEach(function(el){ io.observe(el); });
+  }
+
+  /* ---------- velocity skew (furious scroll) ---------- */
+  if (!reduced) {
+    var targets = document.querySelectorAll(".marquee, .name, .statement");
+    var prevY = window.scrollY, skew = 0;
+    window.addEventListener("scroll", function(){
+      var y = window.scrollY;
+      skew = Math.max(-5, Math.min(5, (y - prevY) * 0.045));
+      prevY = y;
+    }, { passive: true });
+    (function skewLoop(){
+      requestAnimationFrame(skewLoop);
+      skew *= 0.88;
+      if (Math.abs(skew) < 0.01) skew = 0;
+      targets.forEach(function(el){ el.style.transform = skew ? "skewY(" + skew + "deg)" : ""; });
+    })();
+  }
+
+  /* ---------- tool card glare tracking ---------- */
+  if (fine) {
+    document.querySelectorAll(".tool").forEach(function(card){
+      card.addEventListener("pointermove", function(e){
+        var r = card.getBoundingClientRect();
+        card.style.setProperty("--mx", ((e.clientX - r.left) / r.width * 100) + "%");
+        card.style.setProperty("--my", ((e.clientY - r.top) / r.height * 100) + "%");
+      }, { passive: true });
+    });
+  }
+})();
+</script>
+
+</body>
+</html>
